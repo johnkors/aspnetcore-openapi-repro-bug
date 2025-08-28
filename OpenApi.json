@@ -1,0 +1,77 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "ReproWeb | v1",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:5121/"
+        }
+    ],
+    "paths": {
+        "/": {
+            "get": {
+                "tags": [
+                    "ReproWeb"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SomeType"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "SomeSubType": {
+                "required": [
+                    "id",
+                    "name"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "name": {
+                        "type": "string"
+                    }
+                }
+            },
+            "SomeType": {
+                "required": [
+                    "subtypesOne",
+                    "subTypesTwo"
+                ],
+                "type": "object",
+                "properties": {
+                    "subtypesOne": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SomeSubType"
+                        }
+                    },
+                    "subTypesTwo": {
+                        "type": "array",
+                        "items": {}
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "ReproWeb"
+        }
+    ]
+}
